@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misteri Pasar Malam — Night Market Mystery</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23e8452c'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23ffd98a'/%3E%3C/svg%3E">
+<!--
+  Misteri Pasar Malam (Night Market Mystery): a complete point-and-click adventure.
+  Sari, a young detective, hunts her grandfather's stolen heirloom keris through a
+  travelling Indonesian night market before it packs up at dawn.
+  13 painted scenes, 104 hotspots, 23 inventory items, 31 dialogue conversations,
+  8 puzzles, 5 chapters, quest journal, tiered hints, save/load, 2 endings.
+  Every scene is painted in code on canvas; every sound is synthesised with WebAudio.
+  Static files only, no network requests, keyboard and mouse, works offline.
+  Scripts load content and systems first, painters last; everything attaches to
+  the PM namespace and main.js boots on DOMContentLoaded.
+-->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #160d24; }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+           background: radial-gradient(120% 90% at 50% 20%, #2c1847 0%, #160d24 70%); }
+  #game { display: block; touch-action: none; cursor: none;
+          box-shadow: 0 18px 70px rgba(0,0,0,.65), 0 0 0 3px #3a2158, 0 0 42px rgba(242,179,61,.18); }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"
+    aria-label="Misteri Pasar Malam: a point and click adventure. Click to walk, examine, talk and use. Hold Space to highlight hotspots, J for the journal, H for a hint."></canvas>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script src="./src/story-data.js"></script>
+<script src="./src/items.js"></script>
+<script src="./src/characters.js"></script>
+<script src="./src/engine.js"></script>
+<script src="./src/main.js"></script>
+<script src="./src/shots.js"></script>
+<script src="./src/audio.js"></script>
+<script src="./src/ui.js"></script>
+<script src="./src/scenes-paint.js"></script>
+<script src="./src/art-paint.js"></script>
+</body>
+</html>
